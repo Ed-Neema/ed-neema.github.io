@@ -12,7 +12,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 jobs:
   refresh:
@@ -22,20 +21,18 @@ jobs:
 
       - name: Download Epoch AI benchmark data
         run: |
-          mkdir -p data
+          mkdir -p public/data
           curl -fsSL --retry 3 -o /tmp/benchmark_data.zip https://epoch.ai/data/benchmark_data.zip
           python3 -c "import zipfile; z = zipfile.ZipFile('/tmp/benchmark_data.zip'); n = z.namelist(); assert 'benchmark_metadata.csv' in n and 'model_metadata.csv' in n, 'unexpected ZIP layout'"
-          if [ -f data/benchmark_data.zip ] && cmp -s /tmp/benchmark_data.zip data/benchmark_data.zip; then
+          if [ -f public/data/benchmark_data.zip ] && cmp -s /tmp/benchmark_data.zip public/data/benchmark_data.zip; then
             echo "Data unchanged"
           else
-            cp /tmp/benchmark_data.zip data/benchmark_data.zip
+            cp /tmp/benchmark_data.zip public/data/benchmark_data.zip
           fi
 
-      - name: Commit and publish if changed
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Commit if changed (the Deploy site workflow then rebuilds)
         run: |
-          git add data/benchmark_data.zip
+          git add public/data/benchmark_data.zip
           if git diff --cached --quiet; then
             echo "Nothing to commit"
             exit 0
@@ -44,4 +41,3 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Refresh Epoch AI benchmark data for the Model Atlas"
           git push
-          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build request skipped"
