@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Comments from "@/components/Comments";
 import Toc, { TocMobile } from "@/components/Toc";
-import { formatDate, getPapers, getPost, getPosts } from "@/lib/content";
+import { getPapers, getPost, getPosts } from "@/lib/content";
 
 export const dynamicParams = false;
 
@@ -44,7 +44,6 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <h1>{meta.title}</h1>
           <p className="summary">{meta.summary}</p>
           <div className="article-meta">
-            <time dateTime={meta.date}>{formatDate(meta.date)}</time>
             <span>{minutes} min read</span>
           </div>
           <div className="tags">{meta.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>

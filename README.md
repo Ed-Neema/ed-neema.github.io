@@ -14,7 +14,7 @@ Personal site of Ednah Akoth, built with Next.js and published to GitHub Pages a
 ## Publishing a post
 
 1. Write the post in Markdown and save it as `content/posts/your-post-name.md`. Use `##` for sections and `###` for subsections: these build the table of contents beside the post.
-2. Add an entry to `content/posts.json` with `"slug": "your-post-name"`, a `title`, a `date` (`YYYY-MM-DD`), a short `summary`, a few `tags`, and `"status": "published"`.
+2. Add an entry to `content/posts.json` with `"slug": "your-post-name"`, a `title`, a `date` (`YYYY-MM-DD`, used only to order posts; it is not shown), a short `summary`, a few `tags`, and `"status": "published"`.
 3. Commit to `main`. The **Deploy site** workflow builds and publishes in a minute or two.
 
 Only posts marked `published` appear. Figures can be written as inline `<svg>` inside the Markdown; use the colour variables (`var(--ink)`, `var(--mute)`, `var(--brown)`, `var(--rule)`, `var(--surface)`) so they follow light and dark mode.
