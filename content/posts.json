@@ -1,5 +1,18 @@
 [
   {
+    "slug": "say-it-first",
+    "title": "Say It First: What Happened When I Made Coding Agents Declare Their Scope",
+    "date": "2026-12-09",
+    "status": "published",
+    "tags": [
+      "coding agents",
+      "agent safety",
+      "runtime enforcement",
+      "experiment"
+    ],
+    "summary": "I made two coding agents declare which files they would edit before editing, and checked every edit against that list. The check never fired, and the reason why changed how I think about scope."
+  },
+  {
     "slug": "beyond-the-fix",
     "title": "Beyond the Fix: How Much Do Coding Agents Change That They Didn't Need To?",
     "date": "2026-12-09",
