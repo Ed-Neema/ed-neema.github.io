@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { PostMeta } from "@/lib/content";
 
-export default function PostList({ posts, dates, filter = false }: { posts: PostMeta[]; dates: Record<string, string>; filter?: boolean }) {
+export default function PostList({ posts, filter = false }: { posts: Pick<PostMeta, "slug" | "title" | "summary" | "tags">[]; filter?: boolean }) {
   const tags = useMemo(() => {
     const count: Record<string, number> = {};
     posts.forEach((p) => p.tags.forEach((t) => (count[t] = (count[t] || 0) + 1)));
@@ -26,7 +26,6 @@ export default function PostList({ posts, dates, filter = false }: { posts: Post
         {shown.map((p) => (
           <li key={p.slug}>
             <Link href={`/writing/${p.slug}/`} className="post-row">
-              <time dateTime={p.date}>{dates[p.slug]}</time>
               <div>
                 <h3>{p.title}</h3>
                 <p>{p.summary}</p>

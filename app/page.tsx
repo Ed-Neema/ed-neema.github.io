@@ -2,11 +2,10 @@ import Link from "next/link";
 import NetworkCanvas from "@/components/NetworkCanvas";
 import PostList from "@/components/PostList";
 import { currentProjects, profile } from "@/content/profile";
-import { formatDate, getPapers, getPosts } from "@/lib/content";
+import { getPapers, getPosts } from "@/lib/content";
 
 export default function Home() {
-  const posts = getPosts().slice(0, 3);
-  const dates = Object.fromEntries(posts.map((p) => [p.slug, formatDate(p.date)]));
+  const posts = getPosts().slice(0, 3).map(({ slug, title, summary, tags }) => ({ slug, title, summary, tags }));
   const paper = getPapers()[0];
 
   return (
@@ -73,7 +72,7 @@ export default function Home() {
             <h2>Latest writing</h2>
             <Link href="/writing/">All posts</Link>
           </div>
-          <PostList posts={posts} dates={dates} />
+          <PostList posts={posts} />
         </div>
       </section>
 
