@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved</title>
+<meta name="robots" content="noindex">
+<script>
+  // Old post links looked like post.html?p=slug. Send them to the new address.
+  var p = new URLSearchParams(location.search).get("p");
+  location.replace(p ? "/writing/" + encodeURIComponent(p) + "/" : "/writing/");
+</script>
+</head>
+<body><a href="/writing/">Go to the blog</a></body>
+</html>

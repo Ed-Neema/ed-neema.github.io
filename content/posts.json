@@ -1,5 +1,18 @@
 [
   {
+    "slug": "beyond-the-fix",
+    "title": "Beyond the Fix: How Much Do Coding Agents Change That They Didn't Need To?",
+    "date": "2026-12-09",
+    "status": "published",
+    "tags": [
+      "coding agents",
+      "agent safety",
+      "experiment",
+      "evaluation"
+    ],
+    "summary": "I compared 30,897 patches from 70 coding agents with the human fixes for the same bugs. Even among patches that pass the tests, 42% change things the fix did not need, and those extra changes go with failing."
+  },
+  {
     "slug": "rules-written-in-advance",
     "title": "Rules Written in Advance: Reading AgentSpec as a Coding Agent Builder",
     "date": "2026-11-08",
